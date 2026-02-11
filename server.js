@@ -4,8 +4,12 @@ const app = express() //Calling express as a function sets up server
 
 app.get('/',(req, res)=>{
     console.log('Here');
-    res.send('Hi')
+    res.render('index');
 });
-
-
+app.get('/potato', (req, res)=>{
+    res.send('<p>Here are your potatos</p>')
+});
+app.get('/status', (req,res)=>{
+    res.download('server.js')
+})
 app.listen(3030); 
