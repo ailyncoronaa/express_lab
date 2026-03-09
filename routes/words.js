@@ -12,6 +12,21 @@ router.get('/wotd', async (req, res) =>{
   //Do something with that function
 });
 
+router.get('/allwords', async (req, res) =>{
+  const data = await readFile('resources/allwords.txt', 'utf8');
+  let lines = data.split('\n');
+  let allWords = [];
+  
+  for (let i = 0; i < lines.length; i++) {
+    let wordArray = lines[i].split('\t');
+
+    if (wordArray.length === 3) {
+      allWords.push(wordArray);
+    }
+  }
+  res.render('allwords', {allWords: allWords});
+});
+
 let getWordFromDictionary = async ()=>{
   try{
       const data = await readFile('resources/allwords.txt', 'utf8');
